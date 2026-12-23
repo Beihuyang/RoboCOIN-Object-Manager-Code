@@ -1,244 +1,67 @@
 # RoboCOIN Object Manager
 
-后台只维护一份当前物体库，按簇更新元数据和索引，不再生成新的整库历史版本。图片未改变就保留原文件；名称、属性修改不复制图片。已有历史目录不会自动删除。
+把 RoboCOIN 机器人视频里的物体整理成可搜索、可追溯的物体库。项目使用 SAM3 生成掩码、SAM3.1 跟踪审核后的物体，再用 GLM 标注名称、类别和属性。标注员可以在浏览器里修正掩码、分类和分组。
 
-人工调整仅保存修改前后的差异，最多撤销最近10步。垃圾桶直接从当前记录、物体库和独占跟踪目录删除物体；恢复所需资产仅保留在对应撤销记录中，记录过期后清理。共享场景帧和原始视频不删除。保存通过临时文件、原子替换和事务日志执行，失败或重启时恢复未完成事务；磁盘不足返回中文507错误。
+物体库记录每个物体组的编号、类别、属性，以及组内各实例的来源数据集和视频路径。物体库页面支持 JSON 导出。
 
-确认不再需要恢复旧版本后，可单独清理旧整库历史目录 `objects/new_library_archive/`。当前库位于 `objects/new_library/`；最近10步撤销记录及恢复资产位于 `objects/new_library_work/dedup_tree_undo/` 与 `.edit_transactions/`，清理旧历史时必须保留这些目录。
+## 安装和启动
 
-整簇/单物体编辑和属性撤销使用增量响应：只返回改变物体的显示名称、属性和最新簇结构，不重新扫描跟踪记录或读取整库来拼装全页数据。整簇保存只写一次属性覆盖文件；右栏复用已有卡片及缩略图，保留当前滚动位置，物体库在后台增量同步。
+以 Ubuntu 22.04、Python 3.10 和支持 CUDA 的 NVIDIA 显卡为例。运行 GLM 标注需要可访问 GLM API 的网络和自己的 API 密钥。
 
-单个物体的“修改名称和属性”仅更新该物体，保留当前类别、簇ID、簇名称和全部成员；与其他簇属性相同也不自动移入或合并。整簇编辑同样保留分组，物体的拆分、移动或合簇由人工拖动或主动重新聚类完成。后台建库与刷新继续沿用已保存的人工分组，编辑支持撤销。
+1. 克隆仓库并安装系统依赖。
 
-物体库和人工调整树显示路径 ID，例如 `root/container/cup/0`。从根节点沿类别编码前进，最后一段是该节点下的簇编号。类别编码绑定节点 ID，改名时保持原编码。簇内成员、名称或属性改动保留编号，整簇移到新类别后会分配该路径下的编号，并将旧路径作为别名。撤销移动时恢复原路径。已发出的编号不会重新分配给其他簇。
+   ```bash
+   git clone https://github.com/Beihuyang/RoboCOIN-Object-Manager-Code.git
+   cd RoboCOIN-Object-Manager-Code
+   sudo apt update
+   sudo apt install -y python3.10 python3.10-venv ffmpeg
+   ```
 
-在物体库或人工调整树的搜索框输入路径 ID 即可定位。物体库的 JSON 导出包含 `path_id` 和 `path_aliases`，原有 `id` 继续用于内部关联。编号和别名保存在 `objects/object_path_registry.json`，备份和同步物体库时一并保留。
+2. 准备模型和数据。将 RoboCOIN 视频和标注放在 `RoboCOIN_datasets/<数据集名称>/`。迁移已有审核成果时，从原环境复制 `objects/`。模型权重按以下路径放置，RealESRGAN 权重也可由安装脚本下载。
 
-需要定位簇内某一个物体时，使用组合 ID，如 `root/container/cup/0@a83f29d1`。`@` 后是该物体的 `instance_id`。物体卡片、详情和 JSON 导出（`source_instances[].combined_id`）均显示组合 ID，两个页面的搜索框都可精确定位到该实例。物体移簇后使用目标簇路径，实例 ID 保持不变。整簇移动时，仍可用该簇的旧路径与其成员的实例 ID 组合查询。
+   ```text
+   sam3_weights/
+   ├── sam3.pt
+   └── sam3.1_multiplex.pt
+   models/
+   ├── clip/ViT-L-14.pt
+   └── realesrgan/RealESRGAN_x2plus.pth
+   ```
 
-已有中文分类使用登记的英文路径编码，如 `phone`、`computer`、`flower` 和 `pen-holder`。历史 `node-…` 路径升级时保留原簇编号，并继续作为可查询的别名。
+3. 配置 GLM API，安装并启动。复制配置后，先在本地 `collector.env` 中填写自己的 `VLM_API_KEY`，再执行安装与启动。
 
-簇操作支持“整簇移回根节点”和“删除簇”，无需逐个拖动。整簇移回保留簇及其成员，不跳转当前视图；删除空簇直接移除，删除非空簇会将成员留在原类别并拆为单独物体组，不删除物体。上述操作及新建簇均可撤销；重复移回根节点不会增加无效撤销记录。新建、移回、删除及纯结构撤销使用轻量响应，复用页面已加载物体，界面先更新、失败回退，物体库后台同步；恢复名称或属性的撤销仍返回最新属性数据。
+   ```bash
+   cp collector.env.example collector.env
+   ```
 
-物体簇上的“修改整簇名称和属性”可统一名称并从受控选项修改五项属性，应用到整簇全部物体，分类保持不变，物体库自动同步并支持撤销。手工编辑只影响当前簇，成员和簇ID保持不变，属性相同也不自动合并其他簇；自动建树与重新聚类属于独立流程。当前节点的“＋ 新建簇”会创建可命名的空簇，刷新后保留，可拖入物体；空簇不生成虚假的物体库条目。
+   ```bash
+   ./setup.sh
+   ./start_collector.sh
+   ```
 
-人工调整树的物体缩略图保留正常亮度的掩码目标，四周各扩展目标宽高的10%（至少4像素，遇图像边缘截断），背景为原亮度40%；已有8%裁图从原场景重新生成预览，不修改原图或GLM输入。每次进入页面从根节点开始，可拖动分隔线调整右边栏宽度，按住左键拖动物体时滚轮仍可滚动侧栏。
+   启动后访问 [本地审核页面](http://127.0.0.1:8888/review)。检查已安装环境可运行 `./setup.sh --check`。跨电脑部署见 [部署指南](docs/DEPLOYMENT_GUIDE.md)。
 
-顶部保留“撤销上一步”和“一键运行全流程”。全流程依次补全新物体标注、GLM重新分类、按属性聚类并重建树及物体库；已有有效属性复用。撤销立即恢复本次会话中的画面，随后由服务端确认并同步物体库；失败时恢复操作前画面。
+## 日常流程
 
-当前流程：GLM以第一张图中掩码保留的物体为唯一目标，第二张图提供完整背景，不能把邻近物体、目标所在容器或承载物当成目标。优先选择相符的画面审核候选词，全部不符再自行命名，同时生成中英文名称与描述。随后将全部201个固定节点及父子关系输入GLM，直接选择现有归属，不能细分时停在上位节点，不新建类别。同一节点内五项属性完全一致的物体形成一簇，不使用CLIP。下方历史说明中的动态建类和语义类别合并不再属于当前流程。
+| 步骤 | 页面 | 怎么操作 |
+|---|---|---|
+| 1. 审核并跟踪 | [掩码审核](http://127.0.0.1:8888/review) | 核对 SAM3 掩码，补充关键帧，必要时用框或正负点细化。确认后运行跟踪。 |
+| 2. 生成并调整分类 | [人工调整树](http://127.0.0.1:8888/dedup) | 用「一键运行全流程」补标、分类并建库。随后人工调整节点、物体簇及属性。 |
+| 3. 核对并导出 | [物体库](http://127.0.0.1:8888/new-library) | 查看代表图、编号和来源实例。需要结构化数据时，点击「导出物体库 JSON」。 |
 
-树已删除武器、烟草制品、交通工具分支，其物体由GLM重新归入剩余节点，没有合适类别时保留在根。`prune_fixed_taxonomy.py`只重分类被删分支的物体，保留名称、描述、五项属性和实例ID；随后从叶子向上清理无物体的空分支，同步固定定义、标注路径、人工树及物体库。修改前完整备份，包含原固定树定义；调用失败不提交，保存失败整体恢复。
+自动分类使用人工定义的固定树。GLM 根据掩码目标及画面上下文选择已有类别。自动建库时，同一类别节点下颜色、尺寸、材质、形状和纹理完全一致的实例会归为一簇。操作细节见 [人工调整树图解](docs/collector_tree_guide/人工调整树操作说明_图解版.docx)和[数采员手册](docs/DATA_COLLECTOR_GUIDE.md)。
 
-笔、本子、砚台、书写板、橡皮擦统一位于“图文用品”下，节点ID与物体簇保持不变；操作器具不再收录这些类别。固定树定义、物体路径和最终物体库使用同一归属。
+## 在哪里找代码和结果
 
-重新生成名称、描述与分类：点击“重新命名并分类”，或运行 `.venv/bin/python rerun_identity_classify.py`。最多50并发，保留五项属性与实例ID，先保存快照和成功检查点，全部成功后更新树及物体库。失败后以相同输入重试可复用已完成的新结果。“按固定树重新分类”仅重新分类，不改名。
+| 路径 | 用途 |
+|---|---|
+| `start_collector.sh`、`viewer.py`、`templates/` | 启动与审核页面 |
+| `stage1_track_select.py`、`stage3_attribute.py` | 掩码检测与跟踪、GLM 标注 |
+| `run_vlm_library_pipeline.py`、`classify_fixed_tree.py` | 分类和建库流程 |
+| `ontology/` | 固定分类树及属性选项 |
+| `objects/tracks/` | 本机的掩码、跟踪结果和代表图 |
+| `objects/new_library_work/`、`objects/new_library/` | 本机的人工调整树和最终物体库 |
 
-面向机器人视频数据的物体发现、跟踪、属性标注、去重和人工审核工具。项目从 RoboCOIN 数据中构建可持续更新的物体库，并为每个最终物体分配稳定 ID，例如 `cup_0`、`cup_1`。
+导出的 JSON 每个条目对应一个物体组。`id` 是物体库编号，`path_id` 是可在界面搜索的路径编号，例如 `root/container/cup/0`。`source_instances` 列出组内各实例的来源，其中 `session_key` 记录数据集、视角和视频片段。
 
-当前版本完全在本机或数采员电脑运行，不依赖训练/推理服务器。SAM3、SAM3.1、RealESRGAN 和 CLIP 使用本地 GPU，图像理解使用 GLM 视觉 API。
-
-## 主要功能
-
-- 从数据集名称、任务和场景标注中提取并过滤物体词；
-- 使用 RealESRGAN 增强关键帧，使用 SAM3 检测物体；
-- 在中文审核页面增删关键帧、修改掩码，并用框和正负点细化；
-- 使用 SAM3.1 跟踪已确认物体，自动选择质量最佳的代表图；
-- GLM 以掩码保留的目标为唯一对象，背景辅助定位；优先选择相符的画面候选词，全部不符时自行生成基础名称，同时输出中英文名称和描述；
-- 分类使用人工固定树，分支深度按定义确定；GLM读取完整树后选择已有节点，不能继续细分就停在父节点，不新建类别。同节点五项受控属性完全一致的实例形成一簇，不使用CLIP；
-- 构建带稳定 ID 和完整来源信息的物体库。
-
-核心流程：
-
-```text
-视频与文本标注
-    → SAM3 物体发现与人工审核
-    → SAM3.1 视频跟踪与代表图选择
-    → GLM生成中英文名称与描述 → 在整棵固定树中选择归属
-    → 五项受控属性标注
-    → 同节点五项属性重新聚类 → 人工调整树
-    → 稳定 ID 物体库
-```
-
-## 环境要求
-
-- Ubuntu 22.04
-- Python 3.10
-- NVIDIA CUDA GPU，最低 8 GB 显存
-- FFmpeg、Git
-- 最低 16 GB 内存并配置交换空间
-- 至少 50 GB 可用 SSD 空间，具体取决于视频数量
-- 可访问 GLM API 的网络
-
-推荐使用 12 GB 以上显存、32 GB 内存和 100 GB 以上可用空间。
-
-## 安装
-
-### 1. 进入项目目录
-
-```bash
-cd RoboCOIN-Object-Manager-Code
-```
-
-安装系统依赖：
-
-```bash
-sudo apt update
-sudo apt install -y python3.10 python3.10-venv ffmpeg git
-```
-
-### 2. 准备模型权重
-
-Git 仓库不包含大模型文件。运行完整流程前，需要准备以下目录：
-
-```text
-sam3_weights/
-├── sam3.pt
-└── sam3.1_multiplex.pt
-
-models/
-├── clip/
-│   └── ViT-L-14.pt
-└── realesrgan/
-    └── RealESRGAN_x2plus.pth
-```
-
-`setup.sh` 可自动下载 RealESRGAN 权重；SAM3、SAM3.1 和 CLIP 权重需要从已有部署复制或按对应项目的授权方式获取。
-
-### 3. 配置 GLM API
-
-```bash
-cp collector.env.example collector.env
-```
-
-编辑 `collector.env`，至少填写：
-
-```ini
-ROBOCOIN_VLM_BACKEND=api
-VLM_API_BASE=https://open.bigmodel.cn/api/paas/v4
-VLM_API_KEY=你的密钥
-VLM_MODEL=glm-5.3-flash
-```
-
-`collector.env` 已被 Git 忽略，不要把 API 密钥提交到仓库。
-
-### 4. 创建运行环境
-
-```bash
-chmod +x setup.sh start_collector.sh
-./setup.sh
-```
-
-脚本会创建 `.venv`、安装 CUDA 版 PyTorch 和项目依赖、安装 SAM3/CLIP/WordNet，并检查 GPU 与模型文件。检查现有环境可运行：
-
-```bash
-./setup.sh --check
-```
-
-## 准备数据
-
-把 RoboCOIN 视频和标注放在：
-
-```text
-RoboCOIN_datasets/<数据集名称>/
-```
-
-小规模测试也可以下载前 10 条数据：
-
-```bash
-source .venv/bin/activate
-python download_head_videos.py --limit 10
-```
-
-如果已有其他电脑生成的审核结果，请同时复制 `objects/`。项目会使用相对路径保存新结果，并兼容迁移旧路径。
-
-## 快速运行
-
-启动本地审核程序：
-
-```bash
-./start_collector.sh
-```
-
-启动成功后，浏览器会自动打开。也可以手动访问：
-
-- 掩码审核：<http://127.0.0.1:8888/review>
-- 属性与去重树：<http://127.0.0.1:8888/dedup>
-- 最终物体库：<http://127.0.0.1:8888/new-library>
-- 文本物体 ID 替换：<http://127.0.0.1:8888/object-links>
-
-推荐按以下顺序操作：
-
-当前分类使用 [`ontology/fixed_object_taxonomy.json`](ontology/fixed_object_taxonomy.json) 中的固定树：200个分类节点加根节点，共201个节点。每个物体正常只调用一次GLM，同时输入掩码、背景、现有名称描述及完整树的全部节点、父子关系和必要中文边界，直接返回最终节点编号。编号在本地映射为固定ID并还原路径；可以选根或中间节点。不新增、改名或合并类别。输入采用紧凑编号表，省略英文及重复的通用说明，全部节点均保留。只在同一结果节点内按五项属性完全一致聚类，名称不参与去重，不使用CLIP。
-
-已有数据重新分类：`.venv/bin/python classify_fixed_tree.py`，或点击“按固定树重新分类”。该操作复用名称、描述及属性，保留物体ID，保存完整快照和可续跑检查点，再聚类、重建物体库。“按属性重新聚类”只整理现有归属，不调用GLM修改类别。请求失败不提交部分分类，成功结果可在输入和固定树均未改变时复用。以下早期迁移说明中的动态建类和类别去重已被固定树流程替代。
-
-1. 在“掩码审核”中检查 SAM3 结果，补充关键帧并修正掩码；
-2. 确认掩码后运行 SAM3.1 跟踪；跟踪直接采用审核清单中的全部关键帧和掩码，不会重新筛选名词；多个关键帧分别建立推理状态，再按物体 ID 合并轨迹；
-3. 在“属性与去重树”中运行属性标注和去重；
-4. 人工修正类别、物体组和垃圾项；
-5. 在“最终物体库”中抽查稳定 ID、图片和来源。
-
-名称识别优先从画面审核候选词选择，候选不符时才自行命名；不使用本掩码的SAM匹配词。选中的候选原词作为名称，GLM同步生成对应中文和描述。分类另行把完整固定树与图像、中文名称和描述一起输入GLM，直接选择最终节点；可以选根和中间节点，不允许NEW或修改类别。
-
-属性按已识别类别常识和受控候选体系标注；现有数据仅重新分类时保留五项属性。类内只按五项属性完全相同合簇，不以名称是否相同决定合并。提示词见 [GLM提示词说明](docs/GLM_PROMPTS.md)。
-
-快照、分类检查点、失败记录和最终结果保存在 `objects/new_library_work/whole_tree_dedup_history/`。失败不提交部分结果；输入和树定义一致时可复用本轮成功检查点。撤销使用 `.venv/bin/python whole_tree_category_dedup.py --undo`，检测到后续修改时会拒绝覆盖。早期动态类别合并、逐层选择及旧迁移脚本不属于当前主流程。
-
-批量跟踪任务在独立进程中执行；刷新或重新打开审核页面后，页面会自动恢复当前任务的进度显示。
-
-仅重新生成名称、描述可运行 `.venv/bin/python rerun_identity_only.py`：对当前有效物体逐个看图，优先使用画面候选词，最多50路并发，完全跳过分类、属性、去重和重建。只更新名称、描述及其来源记录，人工名称覆盖同步为新名称；原分类、五项属性、树、物体簇、物体库和稳定ID不变。快照、检查点、失败记录保存在 `objects/new_library_work/identity_only_history/`；失败物体保留原值。
-
-属性解析兼容完整ID、可唯一匹配的短值、中英文选项名和明确的旧版别名，不使用模糊匹配。模型明确返回unknown记为`model_unknown`，未知/歧义格式记为`parse_error`并显示“解析失败”；解析失败不标记完成，不作为相同属性自动合簇。保存的旧返回可通过 `.venv/bin/python recover_saved_attributes.py` 离线恢复：只修复被丢弃的字段，保留人工属性、名称、描述和原分类，重算节点内属性簇并更新物体库，不调用GLM或CLIP。完整快照和逐字段报告在 `objects/new_library_work/attribute_recovery_history/`，保存阶段失败会恢复数据。
-
-纹理采用单层六选一：平滑、颗粒纹、起伏纹、纤维纹、孔洞纹、无法判断。旧粗糙颗粒和颗粒凸起合为颗粒纹，沟槽/凸棱和褶皱合为起伏纹，网格/孔洞和海绵多孔合为孔洞纹。现有数据运行 `.venv/bin/python migrate_texture.py` 直接转换并按五项属性重新分簇，不重跑GLM；分类、名称、描述和其他四项属性保留，旧ID及旧选项名仍可解析。快照与报告位于 `objects/new_library_work/texture_migration_history/`。
-
-GLM API 并发由 `collector.env` 中的 `VLM_API_CONCURRENCY` 控制，应按账号额度配置。当前本机全量重跑使用 50。
-
-如果需要直接运行命令行流水线：
-
-```bash
-source .venv/bin/activate
-set -a && source collector.env && set +a
-
-python stage1_track_select.py --stage discover
-python stage1_track_select.py --stage track --dirty-only --continue-on-error
-python run_vlm_library_pipeline.py
-```
-
-## 主要输出
-
-```text
-objects/
-├── tracks/                    # 关键帧、掩码、跟踪结果和代表图
-├── new_library_work/          # 属性缓存、名称清理结果和人工调整树
-├── new_library/               # 最终物体库
-└── object_id_registry.json    # 稳定 ID 注册表
-```
-
-物体 ID 一经分配不会因实例顺序变化而重编号，删除后的编号也不会复用。
-
-## 部署到数采员电脑
-
-先生成不包含旧审核历史和实验文件的最小完整目录，再通过 SSH 部署：
-
-```bash
-.venv/bin/python build_collector_package.py
-./deploy_collector_ssh.sh username@192.168.1.120
-```
-
-部署完成后，数采员在自己的电脑进入 `RoboCOIN-Collector`，配置 `collector.env` 并运行：
-
-```bash
-./start_collector.sh
-```
-
-目标电脑随后可独立完成模型推理和人工审核，SSH 只用于首次传输与安装。详细步骤见 [快速部署指南](docs/DEPLOYMENT_GUIDE.md)，人工操作见 [数采员使用手册](docs/DATA_COLLECTOR_GUIDE.md)。
-
-## 注意事项
-
-- 当前不使用图像补全，`stage2_inpaint.py` 不是正式流程的一部分；
-- 不要同时在多个页面修改同一条数据；
-- 不要手工删除或改名 `objects/` 内的文件；
-- VLM 属性和自动去重都需要人工复核；
-- `.history/` 保存可恢复的审核历史，但不会进入数采员最小部署包。
+开发和维护时可查阅 [GLM 提示词说明](docs/GLM_PROMPTS.md)与 `tests/` 中的测试。
