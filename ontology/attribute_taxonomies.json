@@ -1,0 +1,79 @@
+{
+  "version": "robocoin-flat-exclusive-v3-texture5",
+  "attributes": {
+    "color": {
+      "id": "color", "label": "color", "label_zh": "颜色",
+      "definition": "the single dominant visible color class",
+      "children": [
+        {"id": "color.unknown", "label": "unknown", "label_zh": "无法判断", "definition": "color cannot be judged reliably"},
+        {"id": "color.black", "label": "black", "label_zh": "黑色", "definition": "black is dominant"},
+        {"id": "color.white", "label": "white", "label_zh": "白色", "definition": "white is dominant"},
+        {"id": "color.gray", "label": "gray", "label_zh": "灰色", "definition": "gray or silver is dominant"},
+        {"id": "color.red", "label": "red", "label_zh": "红色", "definition": "red is dominant"},
+        {"id": "color.orange", "label": "orange", "label_zh": "橙色", "definition": "orange is dominant"},
+        {"id": "color.yellow", "label": "yellow", "label_zh": "黄色", "definition": "yellow or gold is dominant"},
+        {"id": "color.green", "label": "green", "label_zh": "绿色", "definition": "green is dominant"},
+        {"id": "color.blue", "label": "blue", "label_zh": "蓝色", "definition": "blue or cyan is dominant"},
+        {"id": "color.purple", "label": "purple", "label_zh": "紫色", "definition": "purple is dominant"},
+        {"id": "color.pink", "label": "pink", "label_zh": "粉色", "definition": "pink is dominant"},
+        {"id": "color.brown", "label": "brown", "label_zh": "棕色", "definition": "brown or beige is dominant"},
+        {"id": "color.transparent", "label": "transparent", "label_zh": "透明", "definition": "transparency dominates over a weak tint"},
+        {"id": "color.multicolored", "label": "multicolored", "label_zh": "多色", "definition": "two or more colors are similarly important"}
+      ]
+    },
+    "size": {
+      "id": "size", "label": "size", "label_zh": "尺寸",
+      "definition": "size relative to ordinary objects of the same identity",
+      "children": [
+        {"id": "size.unknown", "label": "unknown", "label_zh": "无法判断", "definition": "relative size cannot be judged reliably"},
+        {"id": "size.small", "label": "small", "label_zh": "小型", "definition": "clearly smaller than ordinary for the same identity"},
+        {"id": "size.medium", "label": "medium", "label_zh": "中型", "definition": "close to ordinary size for the same identity"},
+        {"id": "size.large", "label": "large", "label_zh": "大型", "definition": "clearly larger than ordinary for the same identity"}
+      ]
+    },
+    "material": {
+      "id": "material", "label": "material", "label_zh": "材质",
+      "definition": "the one dominant visually supportable material class",
+      "children": [
+        {"id": "material.unknown", "label": "unknown", "label_zh": "无法判断", "definition": "material cannot be judged reliably"},
+        {"id": "material.metal", "label": "metal", "label_zh": "金属", "definition": "metal is dominant"},
+        {"id": "material.polymer", "label": "plastic or rubber", "label_zh": "塑料或橡胶", "definition": "plastic, rubber, silicone, or polymer foam is dominant"},
+        {"id": "material.wood", "label": "wood", "label_zh": "木材", "definition": "natural or engineered wood is dominant"},
+        {"id": "material.textile", "label": "fabric or leather", "label_zh": "布料或皮革", "definition": "textile, felt, or leather is dominant"},
+        {"id": "material.paper", "label": "paper or cardboard", "label_zh": "纸或纸板", "definition": "paper or cardboard is dominant"},
+        {"id": "material.glass", "label": "glass", "label_zh": "玻璃", "definition": "glass is dominant"},
+        {"id": "material.ceramic", "label": "ceramic", "label_zh": "陶瓷", "definition": "ceramic, porcelain, or earthenware is dominant"},
+        {"id": "material.mineral", "label": "stone or concrete", "label_zh": "石材或混凝土", "definition": "stone, concrete, or mineral material is dominant"},
+        {"id": "material.biological", "label": "biological material", "label_zh": "生物质", "definition": "food, plant, or another biological material is dominant"},
+        {"id": "material.mixed", "label": "mixed material", "label_zh": "混合材料", "definition": "multiple structural materials are visible and none dominates"}
+      ]
+    },
+    "shape": {
+      "id": "shape", "label": "shape", "label_zh": "形状",
+      "definition": "one mutually exclusive coarse overall form",
+      "children": [
+        {"id": "shape.unknown", "label": "unknown", "label_zh": "无法判断", "definition": "overall form cannot be judged reliably"},
+        {"id": "shape.compact", "label": "compact block-like", "label_zh": "紧凑块状", "definition": "a stable compact body whose dimensions are broadly comparable"},
+        {"id": "shape.planar", "label": "flat sheet-like", "label_zh": "扁平片状", "definition": "thickness is much smaller than length and width"},
+        {"id": "shape.elongated", "label": "elongated", "label_zh": "细长形", "definition": "one dimension is much longer, including rods, tubes, strips, and cords"},
+        {"id": "shape.annular", "label": "ring-like", "label_zh": "环形", "definition": "a closed loop with a dominant central opening"},
+        {"id": "shape.container", "label": "container-like", "label_zh": "容器形", "definition": "a visible functional interior space holds contents"},
+        {"id": "shape.deformable", "label": "soft deformable", "label_zh": "柔软可变形", "definition": "form changes substantially with placement or support"},
+        {"id": "shape.multipart", "label": "multipart structure", "label_zh": "多部件结构", "definition": "multiple connected parts dominate and no simpler form applies"},
+        {"id": "shape.irregular", "label": "irregular", "label_zh": "不规则形状", "definition": "a stable form fitting none of the other classes"}
+      ]
+    },
+    "texture": {
+      "id": "texture", "label": "texture", "label_zh": "纹理",
+      "definition": "one dominant visible surface structure",
+      "children": [
+        {"id": "texture.unknown", "label": "unknown", "label_zh": "无法判断", "definition": "resolution, occlusion or other evidence limits prevent surface structure judgment"},
+        {"id": "texture.smooth", "label": "smooth", "label_zh": "平滑", "definition": "uniform surface without clear grains, relief patterns, fibers or holes"},
+        {"id": "texture.granular", "label": "granular", "label_zh": "颗粒纹", "definition": "scattered grains, separate small bumps or random fine unevenness dominate"},
+        {"id": "texture.undulating", "label": "undulating", "label_zh": "起伏纹", "definition": "continuous grooves, ridges, folds or wrinkles dominate"},
+        {"id": "texture.fibrous", "label": "fibrous", "label_zh": "纤维纹", "definition": "visible fine fibers, woven strands or fuzz dominate"},
+        {"id": "texture.perforated", "label": "perforated", "label_zh": "孔洞纹", "definition": "mesh openings, perforations or dense pores dominate"}
+      ]
+    }
+  }
+}

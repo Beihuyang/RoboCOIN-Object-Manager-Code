@@ -1,0 +1,63 @@
+# Downloaded datasets (large)
+RoboCOIN_datasets/
+RoboCOIN_object_linked/
+
+# Output directories
+objects/crops/
+objects/tracks/
+objects/manifests/
+objects/embeddings/
+objects/library/
+objects/attributes.jsonl
+objects/new_library/
+objects/new_library_archive/
+objects/new_library_work/
+objects/object_path_registry.json
+objects/object_text_links/
+
+# Checkpoints & model weights
+*.pth
+*.pt
+*.safetensors
+checkpoints/
+sam3_weights/
+models/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+collector.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.log
+/tmp/
+
+# Generated evaluation reports (keep report scripts and README tracked)
+reports/20*/
+reports/_*/
+
+# Local data and generated files
+/objects/
+/objects.tar.gz
+/reports/
+/noun_translations_cache.json
+/object_library.html
+*.csv
+*.tsv
+*.xlsx
+.env
+.env.*
+ks3util-resource-config

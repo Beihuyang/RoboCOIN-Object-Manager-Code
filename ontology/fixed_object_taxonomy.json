@@ -1,0 +1,2016 @@
+{
+  "version": 5,
+  "root_id": "manual.root",
+  "nodes": [
+    {
+      "id": "manual.root",
+      "label": "Object library",
+      "label_zh": "物体库",
+      "parent_id": null,
+      "definition": "Object library",
+      "definition_zh": "按目标本身逐层分类；不能继续细分时停在当前节点，不创建类别。",
+      "origin": "human_designed",
+      "priority": 0
+    },
+    {
+      "id": "manual.fixed.09da0af83403a76e",
+      "label": "garbage",
+      "label_zh": "垃圾",
+      "parent_id": "manual.root",
+      "definition": "garbage",
+      "definition_zh": "只收证据明确的废弃物、混合垃圾或残余；垃圾桶、废纸篓是容器。不能只因脏污或破旧就归垃圾。",
+      "origin": "human_designed",
+      "priority": 1
+    },
+    {
+      "id": "manual.fixed.4c9468dfcd96bf50",
+      "label": "biological objects",
+      "label_zh": "生物对象",
+      "parent_id": "manual.root",
+      "definition": "biological objects",
+      "definition_zh": "真实生物及身体部位；排除食品、玩具模型和图像载体。",
+      "origin": "human_designed",
+      "priority": 2
+    },
+    {
+      "id": "manual.fixed.06da89322afee32c",
+      "label": "People",
+      "label_zh": "人物",
+      "parent_id": "manual.fixed.4c9468dfcd96bf50",
+      "definition": "People",
+      "definition_zh": "收录人物及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 3
+    },
+    {
+      "id": "manual.fixed.9199b1002ffce5ce",
+      "label": "Animals",
+      "label_zh": "动物",
+      "parent_id": "manual.fixed.4c9468dfcd96bf50",
+      "definition": "Animals",
+      "definition_zh": "收录动物及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 4
+    },
+    {
+      "id": "manual.fixed.2dd67b30b07915a6",
+      "label": "mammals",
+      "label_zh": "哺乳动物",
+      "parent_id": "manual.fixed.9199b1002ffce5ce",
+      "definition": "mammals",
+      "definition_zh": "收录哺乳动物及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 5
+    },
+    {
+      "id": "manual.fixed.df2773795fcff616",
+      "label": "invertebrates",
+      "label_zh": "无脊椎动物",
+      "parent_id": "manual.fixed.9199b1002ffce5ce",
+      "definition": "invertebrates",
+      "definition_zh": "收录无脊椎动物及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 8
+    },
+    {
+      "id": "manual.fixed.3b3909558accba7d",
+      "label": "Plants",
+      "label_zh": "植物",
+      "parent_id": "manual.fixed.4c9468dfcd96bf50",
+      "definition": "Plants",
+      "definition_zh": "收录植物及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 9
+    },
+    {
+      "id": "manual.fixed.d81d6009d92e23af",
+      "label": "花",
+      "label_zh": "花",
+      "parent_id": "manual.fixed.3b3909558accba7d",
+      "definition": "花",
+      "definition_zh": "收录花及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 10
+    },
+    {
+      "id": "manual.fixed.8f49bc661d07bfc8",
+      "label": "叶",
+      "label_zh": "叶",
+      "parent_id": "manual.fixed.3b3909558accba7d",
+      "definition": "叶",
+      "definition_zh": "收录叶及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 11
+    },
+    {
+      "id": "manual.fixed.23fc5476e53aee7e",
+      "label": "seed",
+      "label_zh": "种子",
+      "parent_id": "manual.fixed.3b3909558accba7d",
+      "definition": "seed",
+      "definition_zh": "收录种子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 12
+    },
+    {
+      "id": "manual.fixed.53f6665d7e07527c",
+      "label": "Body parts",
+      "label_zh": "身体部位",
+      "parent_id": "manual.fixed.4c9468dfcd96bf50",
+      "definition": "Body parts",
+      "definition_zh": "人和动物的手、脸、牙齿、骨头、肾脏、贝壳等部位；排除已确认食品及人工仿制品。",
+      "origin": "human_designed",
+      "priority": 13
+    },
+    {
+      "id": "manual.fixed.e50a04512a9c0030",
+      "label": "Food",
+      "label_zh": "食品",
+      "parent_id": "manual.root",
+      "definition": "Food",
+      "definition_zh": "已经作为食物、食材或饮料存在的目标；排除容器、活体植株和药品。",
+      "origin": "human_designed",
+      "priority": 14
+    },
+    {
+      "id": "manual.fixed.03b0fb291d8d8451",
+      "label": "fruit",
+      "label_zh": "水果",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "fruit",
+      "definition_zh": "收录水果及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 15
+    },
+    {
+      "id": "manual.fixed.7be76fa3f5cd15f5",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "apples",
+      "label_zh": "苹果",
+      "definition": "apples",
+      "definition_zh": "收录苹果及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1213
+    },
+    {
+      "id": "manual.fixed.f2340aa36133bcc9",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "bananas",
+      "label_zh": "香蕉",
+      "definition": "bananas",
+      "definition_zh": "收录香蕉及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1214
+    },
+    {
+      "id": "manual.fixed.b7b3c63235b6e17c",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "citrus fruit",
+      "label_zh": "柑橘",
+      "definition": "citrus fruit",
+      "definition_zh": "橙子、柠檬、青柠等柑橘类水果，不继续细分，具体名称保留在物体记录。",
+      "origin": "human_designed",
+      "priority": 1215
+    },
+    {
+      "id": "manual.fixed.8a2ebd74f5404f71",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "mangoes",
+      "label_zh": "芒果",
+      "definition": "mangoes",
+      "definition_zh": "收录芒果及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1216
+    },
+    {
+      "id": "manual.fixed.173bdfadb3e568c6",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "peaches",
+      "label_zh": "桃子",
+      "definition": "peaches",
+      "definition_zh": "收录桃子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1217
+    },
+    {
+      "id": "manual.fixed.ea95806f455b666e",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "grapes",
+      "label_zh": "葡萄",
+      "definition": "grapes",
+      "definition_zh": "收录葡萄及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1218
+    },
+    {
+      "id": "manual.fixed.5478dc1b985a54d4",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "pomegranates",
+      "label_zh": "石榴",
+      "definition": "pomegranates",
+      "definition_zh": "收录石榴及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1219
+    },
+    {
+      "id": "manual.fixed.e7fa68006a82002b",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "pears",
+      "label_zh": "梨",
+      "definition": "pears",
+      "definition_zh": "收录梨及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1220
+    },
+    {
+      "id": "manual.fixed.93d57c5e4d6e85e6",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "kiwifruit",
+      "label_zh": "猕猴桃",
+      "definition": "kiwifruit",
+      "definition_zh": "收录猕猴桃及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1221
+    },
+    {
+      "id": "manual.fixed.9645385452c380db",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "avocados",
+      "label_zh": "牛油果",
+      "definition": "avocados",
+      "definition_zh": "收录牛油果及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1223
+    },
+    {
+      "id": "manual.fixed.c3f7ce8ba77516a0",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "watermelons",
+      "label_zh": "西瓜",
+      "definition": "watermelons",
+      "definition_zh": "收录西瓜及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1224
+    },
+    {
+      "id": "manual.fixed.e3ef2e12a26d0c26",
+      "parent_id": "manual.fixed.03b0fb291d8d8451",
+      "label": "pineapples",
+      "label_zh": "菠萝",
+      "definition": "pineapples",
+      "definition_zh": "收录菠萝及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1225
+    },
+    {
+      "id": "manual.fixed.566a07d3fd52a710",
+      "label": "vegetable",
+      "label_zh": "蔬菜",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "vegetable",
+      "definition_zh": "收录蔬菜及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 16
+    },
+    {
+      "id": "manual.fixed.e3296e7dbbe17465",
+      "label": "grains and beans",
+      "label_zh": "谷豆",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "grains and beans",
+      "definition_zh": "谷粒、豆粒等；面包、饺子归面食，米饭归米食。",
+      "origin": "human_designed",
+      "priority": 17
+    },
+    {
+      "id": "manual.fixed.6d5ee4a57f6f794a",
+      "label": "肉食",
+      "label_zh": "肉食",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "肉食",
+      "definition_zh": "收录肉食及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 18
+    },
+    {
+      "id": "manual.fixed.c25bfe96c6698213",
+      "label": "蛋",
+      "label_zh": "蛋",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "蛋",
+      "definition_zh": "收录蛋及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 19
+    },
+    {
+      "id": "manual.fixed.33585f4d5db45b50",
+      "label": "乳制品",
+      "label_zh": "乳制品",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "乳制品",
+      "definition_zh": "牛奶、酸奶等，排除冰淇淋等冰品。",
+      "origin": "human_designed",
+      "priority": 20
+    },
+    {
+      "id": "manual.fixed.0a8d60c2670b4276",
+      "label": "flour foods",
+      "label_zh": "面食",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "flour foods",
+      "definition_zh": "面制食品。按整体食品身份选择已有子类，无法判断或没有对应子类时停在面食。",
+      "origin": "human_designed",
+      "priority": 21
+    },
+    {
+      "id": "manual.fixed.dae37027bbd0a4b1",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "steamed buns",
+      "label_zh": "包子",
+      "definition": "steamed buns",
+      "definition_zh": "收录包子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1206
+    },
+    {
+      "id": "manual.fixed.87812fee9b2fade6",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "dumplings",
+      "label_zh": "饺子",
+      "definition": "dumplings",
+      "definition_zh": "收录饺子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1207
+    },
+    {
+      "id": "manual.fixed.988afd203112908f",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "bread",
+      "label_zh": "面包",
+      "definition": "bread",
+      "definition_zh": "面包、牛角面包等；排除完整三明治、汉堡、披萨。",
+      "origin": "human_designed",
+      "priority": 1208
+    },
+    {
+      "id": "manual.fixed.5543da9674d6882e",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "cake",
+      "label_zh": "蛋糕",
+      "definition": "cake",
+      "definition_zh": "收录蛋糕及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1209
+    },
+    {
+      "id": "manual.fixed.ddde3fde49db5cda",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "biscuits",
+      "label_zh": "饼干",
+      "definition": "biscuits",
+      "definition_zh": "饼干、曲奇；不能仅凭表面格纹将其他食品归为饼干。",
+      "origin": "human_designed",
+      "priority": 1210
+    },
+    {
+      "id": "manual.fixed.69769885233ac56a",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "sandwiches",
+      "label_zh": "三明治",
+      "definition": "sandwiches",
+      "definition_zh": "三明治和汉堡等夹馅组合食品，按完整食物身份归类。",
+      "origin": "human_designed",
+      "priority": 1211
+    },
+    {
+      "id": "manual.fixed.a63252ccb123a46c",
+      "parent_id": "manual.fixed.0a8d60c2670b4276",
+      "label": "pizza",
+      "label_zh": "披萨",
+      "definition": "pizza",
+      "definition_zh": "收录披萨及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 1212
+    },
+    {
+      "id": "manual.fixed.fa99fff38ffca0ed",
+      "label": "rice foods",
+      "label_zh": "米食",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "rice foods",
+      "definition_zh": "米饭等已经加工的米制食品；原米粒归谷豆。",
+      "origin": "human_designed",
+      "priority": 22
+    },
+    {
+      "id": "manual.fixed.76cab1cf55f85e78",
+      "label": "candy",
+      "label_zh": "糖果",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "candy",
+      "definition_zh": "收录糖果及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 23
+    },
+    {
+      "id": "manual.fixed.407c8e4fbdb48133",
+      "label": "frozen desserts",
+      "label_zh": "冰品",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "frozen desserts",
+      "definition_zh": "收录冰品及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 24
+    },
+    {
+      "id": "manual.fixed.17b3b04803bfb738",
+      "label": "beverage",
+      "label_zh": "饮料",
+      "parent_id": "manual.fixed.e50a04512a9c0030",
+      "definition": "beverage",
+      "definition_zh": "不属于乳制品和冰品的饮料。",
+      "origin": "human_designed",
+      "priority": 25
+    },
+    {
+      "id": "manual.fixed.2e69512ad49ed101",
+      "label": "Substances",
+      "label_zh": "原材料",
+      "parent_id": "manual.root",
+      "definition": "Substances",
+      "definition_zh": "未形成可识别成品身份的原料。纸张纸板可收；成形纸盒、支架、瓶子及配制成品排除。",
+      "origin": "human_designed",
+      "priority": 26
+    },
+    {
+      "id": "manual.fixed.5b8b1d82fc6aecf9",
+      "label": "stone materials",
+      "label_zh": "石料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "stone materials",
+      "definition_zh": "收录石料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 27
+    },
+    {
+      "id": "manual.fixed.c6b1cedb25a1fc74",
+      "label": "wood materials",
+      "label_zh": "木料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "wood materials",
+      "definition_zh": "收录木料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 28
+    },
+    {
+      "id": "manual.fixed.4b2f232b0402057b",
+      "label": "metal materials",
+      "label_zh": "金属材料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "metal materials",
+      "definition_zh": "收录金属材料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 29
+    },
+    {
+      "id": "manual.fixed.b051c2b50a45745a",
+      "label": "plastic materials",
+      "label_zh": "塑料材料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "plastic materials",
+      "definition_zh": "收录塑料材料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 30
+    },
+    {
+      "id": "manual.fixed.1bb2c161246651ef",
+      "label": "fiber materials",
+      "label_zh": "纤维材料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "fiber materials",
+      "definition_zh": "收录纤维材料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 31
+    },
+    {
+      "id": "manual.fixed.a78b46d4e7acd031",
+      "label": "cardboard materials",
+      "label_zh": "纸板材料",
+      "parent_id": "manual.fixed.2e69512ad49ed101",
+      "definition": "cardboard materials",
+      "definition_zh": "只收未成形的纸板板材。普通薄纸页归图文用品/书写纸，成形纸盒纸箱归容器，明确废弃的纸归垃圾。",
+      "origin": "human_designed",
+      "priority": 32
+    },
+    {
+      "id": "manual.fixed.036912deb2e2b6b4",
+      "label": "wearables",
+      "label_zh": "穿戴用品",
+      "parent_id": "manual.root",
+      "definition": "wearables",
+      "definition_zh": "可识别的穿戴成品；包袋归容器，洗护物质归化学制品，非穿戴织物归生活织物。",
+      "origin": "human_designed",
+      "priority": 33
+    },
+    {
+      "id": "manual.fixed.65c8d995edf8d4f8",
+      "label": "衣服",
+      "label_zh": "衣服",
+      "parent_id": "manual.fixed.036912deb2e2b6b4",
+      "definition": "衣服",
+      "definition_zh": "衬衫、毛衣、夹克、短裤等统一在此；排除已单列的帽子、袜子、鞋子、眼镜等。",
+      "origin": "human_designed",
+      "priority": 34
+    },
+    {
+      "id": "manual.fixed.31754fb48838671b",
+      "label": "sock",
+      "label_zh": "袜子",
+      "parent_id": "manual.fixed.036912deb2e2b6b4",
+      "definition": "sock",
+      "definition_zh": "收录袜子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 36
+    },
+    {
+      "id": "manual.fixed.9e92bc48ef9491d4",
+      "label": "Shoes",
+      "label_zh": "鞋子",
+      "parent_id": "manual.fixed.036912deb2e2b6b4",
+      "definition": "Shoes",
+      "definition_zh": "收录鞋子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 37
+    },
+    {
+      "id": "manual.fixed.01225d273f4d0249",
+      "label": "jewelry",
+      "label_zh": "首饰",
+      "parent_id": "manual.fixed.036912deb2e2b6b4",
+      "definition": "jewelry",
+      "definition_zh": "收录首饰及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 39
+    },
+    {
+      "id": "manual.fixed.a3f9aaa4d7bbbbb1",
+      "label": "Eyewear",
+      "label_zh": "眼镜",
+      "parent_id": "manual.fixed.036912deb2e2b6b4",
+      "definition": "Eyewear",
+      "definition_zh": "收录眼镜及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 40
+    },
+    {
+      "id": "manual.fixed.d179a3480d6741a8",
+      "label": "Containers",
+      "label_zh": "容器",
+      "parent_id": "manual.root",
+      "definition": "Containers",
+      "definition_zh": "按目标本身的容器身份收录；不收其中内容物、独立盖子和卫浴洁具。电水壶仍归壶，簸箕可直接留容器。",
+      "origin": "human_designed",
+      "priority": 41
+    },
+    {
+      "id": "manual.fixed.4ee593bb78c200cb",
+      "label": "cup",
+      "label_zh": "杯子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "cup",
+      "definition_zh": "烧杯、保温杯、纸杯等统一在此；不能仅按名称判断，无法分清与瓶子或罐子时留容器。",
+      "origin": "human_designed",
+      "priority": 42
+    },
+    {
+      "id": "manual.fixed.a1d9e2f58e722091",
+      "label": "bowl",
+      "label_zh": "碗",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "bowl",
+      "definition_zh": "收录碗及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 43
+    },
+    {
+      "id": "manual.fixed.73cf4d79b64d404b",
+      "label": "plate",
+      "label_zh": "盘子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "plate",
+      "definition_zh": "盘子、碟子、托盘、蛋糕盘等统一在此，不按大小或用途区分。",
+      "origin": "human_designed",
+      "priority": 44
+    },
+    {
+      "id": "manual.fixed.bc6ab52086020f14",
+      "label": "basin",
+      "label_zh": "盆",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "basin",
+      "definition_zh": "收录盆及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 45
+    },
+    {
+      "id": "manual.fixed.f30364dacea8f1e8",
+      "label": "bottle",
+      "label_zh": "瓶子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "bottle",
+      "definition_zh": "烧瓶、水瓶、保温瓶、玻璃瓶等；不按材质、内容物或用途建立不同子类。",
+      "origin": "human_designed",
+      "priority": 46
+    },
+    {
+      "id": "manual.fixed.365237d17ad2936b",
+      "label": "Jar",
+      "label_zh": "罐子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "Jar",
+      "definition_zh": "收录罐子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 47
+    },
+    {
+      "id": "manual.fixed.62c13ae2ca80ae0c",
+      "label": "壶",
+      "label_zh": "壶",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "壶",
+      "definition_zh": "收录壶及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 48
+    },
+    {
+      "id": "manual.fixed.0308a8486e63ab1b",
+      "label": "pot",
+      "label_zh": "锅",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "pot",
+      "definition_zh": "收录锅及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 49
+    },
+    {
+      "id": "manual.fixed.f42dc205655eb008",
+      "label": "bucket",
+      "label_zh": "桶",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "bucket",
+      "definition_zh": "收录桶及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 50
+    },
+    {
+      "id": "manual.fixed.d7ce8fa09e65172c",
+      "label": "Basket",
+      "label_zh": "篮子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "Basket",
+      "definition_zh": "收录篮子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 51
+    },
+    {
+      "id": "manual.fixed.57feebbf467a8620",
+      "label": "box",
+      "label_zh": "盒子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "box",
+      "definition_zh": "纸盒、收纳盒、纸箱、箱子等统一在此，不按大小或材质区分。",
+      "origin": "human_designed",
+      "priority": 52
+    },
+    {
+      "id": "manual.fixed.6f2443a683207886",
+      "label": "bag",
+      "label_zh": "袋子",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "bag",
+      "definition_zh": "收录袋子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 53
+    },
+    {
+      "id": "manual.fixed.2fc68e74eda1fa6a",
+      "label": "steamer basket",
+      "label_zh": "蒸笼",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "steamer basket",
+      "definition_zh": "收录蒸笼及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 54
+    },
+    {
+      "id": "manual.fixed.8500d0dfeaf88b32",
+      "label": "test tube",
+      "label_zh": "试管",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "test tube",
+      "definition_zh": "收录试管及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 55
+    },
+    {
+      "id": "manual.fixed.10b60be7340959aa",
+      "label": "量筒",
+      "label_zh": "量筒",
+      "parent_id": "manual.fixed.d179a3480d6741a8",
+      "definition": "量筒",
+      "definition_zh": "收录量筒及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 56
+    },
+    {
+      "id": "manual.fixed.6addbecb12a08699",
+      "label": "Furniture",
+      "label_zh": "家具",
+      "parent_id": "manual.root",
+      "definition": "Furniture",
+      "definition_zh": "完整家具；独立抽屉、搁板、门板、支撑件归结构配件。",
+      "origin": "human_designed",
+      "priority": 57
+    },
+    {
+      "id": "manual.fixed.1e2958032f6f24ea",
+      "label": "bed",
+      "label_zh": "床",
+      "parent_id": "manual.fixed.6addbecb12a08699",
+      "definition": "bed",
+      "definition_zh": "收录床及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 58
+    },
+    {
+      "id": "manual.fixed.310792038718d8ad",
+      "label": "table",
+      "label_zh": "桌子",
+      "parent_id": "manual.fixed.6addbecb12a08699",
+      "definition": "table",
+      "definition_zh": "收录桌子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 59
+    },
+    {
+      "id": "manual.fixed.b1cb6a65a0bcb710",
+      "label": "chair",
+      "label_zh": "椅子",
+      "parent_id": "manual.fixed.6addbecb12a08699",
+      "definition": "chair",
+      "definition_zh": "收录椅子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 60
+    },
+    {
+      "id": "manual.fixed.a6dd35de6b155078",
+      "label": "cabinet",
+      "label_zh": "柜子",
+      "parent_id": "manual.fixed.6addbecb12a08699",
+      "definition": "cabinet",
+      "definition_zh": "收录柜子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 61
+    },
+    {
+      "id": "manual.fixed.77025ec07903b271",
+      "label": "rack",
+      "label_zh": "架子",
+      "parent_id": "manual.fixed.6addbecb12a08699",
+      "definition": "rack",
+      "definition_zh": "收录架子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 62
+    },
+    {
+      "id": "manual.fixed.b3f234cf54bf6978",
+      "label": "household textiles",
+      "label_zh": "生活织物",
+      "parent_id": "manual.root",
+      "definition": "household textiles",
+      "definition_zh": "毛巾、毯子、枕头、窗帘等非穿戴成品；排除衣服、鞋类、垫子和未加工布料。",
+      "origin": "human_designed",
+      "priority": 63
+    },
+    {
+      "id": "manual.fixed.6a1e12a23db406fd",
+      "label": "towel",
+      "label_zh": "毛巾",
+      "parent_id": "manual.fixed.b3f234cf54bf6978",
+      "definition": "towel",
+      "definition_zh": "收录毛巾及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 64
+    },
+    {
+      "id": "manual.fixed.d0d3b296166df1f5",
+      "label": "毯子",
+      "label_zh": "毯子",
+      "parent_id": "manual.fixed.b3f234cf54bf6978",
+      "definition": "毯子",
+      "definition_zh": "收录毯子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 65
+    },
+    {
+      "id": "manual.fixed.a07031d303cbdbde",
+      "label": "pillow",
+      "label_zh": "枕头",
+      "parent_id": "manual.fixed.b3f234cf54bf6978",
+      "definition": "pillow",
+      "definition_zh": "收录枕头及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 66
+    },
+    {
+      "id": "manual.fixed.1e15069e306e20b0",
+      "label": "curtain",
+      "label_zh": "窗帘",
+      "parent_id": "manual.fixed.b3f234cf54bf6978",
+      "definition": "curtain",
+      "definition_zh": "收录窗帘及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 67
+    },
+    {
+      "id": "manual.fixed.55924bb98b937fe9",
+      "label": "Mats",
+      "label_zh": "垫子",
+      "parent_id": "manual.root",
+      "definition": "Mats",
+      "definition_zh": "垫类成品，含床垫和鼠标垫；排除鞋垫、机械垫圈和明确的冷敷成品。",
+      "origin": "human_designed",
+      "priority": 68
+    },
+    {
+      "id": "manual.fixed.ccfbba09b4affa97",
+      "label": "graphic and paper objects",
+      "label_zh": "图文用品",
+      "parent_id": "manual.root",
+      "definition": "graphic and paper objects",
+      "definition_zh": "独立图文载体、普通薄纸页及书写绘画用品。书、卡片、笔、本子、砚台、书写板、橡皮擦等归对应子类，空白纸和薄纸页归书写纸。纸板原料归纸板材料，纸巾归护理耗用品；其他物品不因印字归本类。",
+      "origin": "human_designed",
+      "priority": 69
+    },
+    {
+      "id": "manual.fixed.3cc1b49705461410",
+      "label": "book",
+      "label_zh": "书",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "book",
+      "definition_zh": "收录书及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 70
+    },
+    {
+      "id": "manual.fixed.a36922099b88602f",
+      "label": "card",
+      "label_zh": "卡片",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "card",
+      "definition_zh": "实体图文卡片；传感器卡、电路板按电气身份归类。",
+      "origin": "human_designed",
+      "priority": 72
+    },
+    {
+      "id": "manual.fixed.bb815c94fc4891ee",
+      "label": "Sign Plaque",
+      "label_zh": "标牌",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "Sign Plaque",
+      "definition_zh": "收录标牌及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 73
+    },
+    {
+      "id": "manual.fixed.b241ad464d27736d",
+      "label": "字符",
+      "label_zh": "字符",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "字符",
+      "definition_zh": "收录字符及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 75
+    },
+    {
+      "id": "manual.fixed.c94d371670ebdbe7",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "label": "paper sheets",
+      "label_zh": "书写纸",
+      "definition": "paper sheets",
+      "definition_zh": "普通薄纸页、白纸、空白纸张及仍为普通薄纸页的平整包装纸。排除成品书、卡片等图文载体、纸板原料、纸巾和成形纸盒。",
+      "origin": "human_designed",
+      "priority": 1226
+    },
+    {
+      "id": "manual.fixed.1168303485374263",
+      "label": "implements",
+      "label_zh": "操作器具",
+      "parent_id": "manual.root",
+      "definition": "implements",
+      "definition_zh": "基本身份明确的操作器具；不按用途或动力来源另分。刀、尺、秤、钻、注射器、移液器具均在此；排除容器，笔、本子、砚台、书写板和橡皮擦归图文用品。",
+      "origin": "human_designed",
+      "priority": 76
+    },
+    {
+      "id": "manual.fixed.f150de936402fd9c",
+      "label": "Pen",
+      "label_zh": "笔",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "Pen",
+      "definition_zh": "收录笔及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 77
+    },
+    {
+      "id": "manual.fixed.1d3428d7cb49105f",
+      "label": "Eraser",
+      "label_zh": "橡皮擦",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "Eraser",
+      "definition_zh": "收录橡皮擦及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 78
+    },
+    {
+      "id": "manual.fixed.f4d6ca9401befc56",
+      "label": "inkstone",
+      "label_zh": "砚台",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "inkstone",
+      "definition_zh": "收录砚台及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 79
+    },
+    {
+      "id": "manual.fixed.b13a6cb8b00a6083",
+      "label": "notebook",
+      "label_zh": "本子",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "notebook",
+      "definition_zh": "收录本子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 81
+    },
+    {
+      "id": "manual.fixed.df2a218765b17ca2",
+      "label": "书写板",
+      "label_zh": "书写板",
+      "parent_id": "manual.fixed.ccfbba09b4affa97",
+      "definition": "书写板",
+      "definition_zh": "收录书写板及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 82
+    },
+    {
+      "id": "manual.fixed.fb8da43c597c4f98",
+      "label": "板擦",
+      "label_zh": "板擦",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "板擦",
+      "definition_zh": "收录板擦及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 83
+    },
+    {
+      "id": "manual.fixed.0a0ef150c1a9b002",
+      "label": "ruler",
+      "label_zh": "尺",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "ruler",
+      "definition_zh": "直尺、卷尺等统一收录，不按用途区分。",
+      "origin": "human_designed",
+      "priority": 84
+    },
+    {
+      "id": "manual.fixed.1b7999524700055b",
+      "label": "秤",
+      "label_zh": "秤",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "秤",
+      "definition_zh": "电子秤等各类秤统一收录，不因通电改归机电设备。",
+      "origin": "human_designed",
+      "priority": 85
+    },
+    {
+      "id": "manual.fixed.c2dee0e25b9499cf",
+      "label": "knife",
+      "label_zh": "刀",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "knife",
+      "definition_zh": "收录刀及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 86
+    },
+    {
+      "id": "manual.fixed.be2e32aacf734af3",
+      "label": "spatula",
+      "label_zh": "铲",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "spatula",
+      "definition_zh": "收录铲及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 87
+    },
+    {
+      "id": "manual.fixed.977c43733591596e",
+      "label": "pliers",
+      "label_zh": "钳",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "pliers",
+      "definition_zh": "收录钳及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 89
+    },
+    {
+      "id": "manual.fixed.0eb5913779cc543a",
+      "label": "夹具",
+      "label_zh": "夹具",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "夹具",
+      "definition_zh": "收录夹具及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 90
+    },
+    {
+      "id": "manual.fixed.97827bf0b2b6bec3",
+      "label": "削皮器",
+      "label_zh": "削皮器",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "削皮器",
+      "definition_zh": "收录削皮器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 91
+    },
+    {
+      "id": "manual.fixed.c06d858d23fd67c9",
+      "label": "brush",
+      "label_zh": "刷子",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "brush",
+      "definition_zh": "收录刷子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 93
+    },
+    {
+      "id": "manual.fixed.5d92565fd3913fd9",
+      "label": "扫帚",
+      "label_zh": "扫帚",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "扫帚",
+      "definition_zh": "收录扫帚及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 94
+    },
+    {
+      "id": "manual.fixed.374c63162f68576a",
+      "label": "sponge",
+      "label_zh": "海绵",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "sponge",
+      "definition_zh": "收录海绵及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 95
+    },
+    {
+      "id": "manual.fixed.b6d6d9ea9762737d",
+      "label": "浴球",
+      "label_zh": "浴球",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "浴球",
+      "definition_zh": "收录浴球及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 96
+    },
+    {
+      "id": "manual.fixed.966963c72f0a707c",
+      "label": "spoon",
+      "label_zh": "勺",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "spoon",
+      "definition_zh": "收录勺及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 97
+    },
+    {
+      "id": "manual.fixed.eb7e01a21d14b81b",
+      "label": "fork",
+      "label_zh": "叉",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "fork",
+      "definition_zh": "收录叉及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 98
+    },
+    {
+      "id": "manual.fixed.182ff45645471514",
+      "label": "chopsticks",
+      "label_zh": "筷子",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "chopsticks",
+      "definition_zh": "收录筷子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 99
+    },
+    {
+      "id": "manual.fixed.8212bf4cf44dcbaf",
+      "label": "cutting board",
+      "label_zh": "砧板",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "cutting board",
+      "definition_zh": "收录砧板及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 100
+    },
+    {
+      "id": "manual.fixed.abc6d5dae832933a",
+      "label": "whisk",
+      "label_zh": "打蛋器",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "whisk",
+      "definition_zh": "收录打蛋器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 101
+    },
+    {
+      "id": "manual.fixed.8c866baeca67f7e7",
+      "label": "strainer",
+      "label_zh": "滤具",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "strainer",
+      "definition_zh": "收录滤具及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 102
+    },
+    {
+      "id": "manual.fixed.4c0558ef2c745ad1",
+      "label": "pipetting implements",
+      "label_zh": "移液器具",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "pipetting implements",
+      "definition_zh": "收录移液器具及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 103
+    },
+    {
+      "id": "manual.fixed.897b7416c7286c1b",
+      "label": "syringe",
+      "label_zh": "注射器",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "syringe",
+      "definition_zh": "收录注射器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 104
+    },
+    {
+      "id": "manual.fixed.7059d1a566517245",
+      "label": "吸管",
+      "label_zh": "吸管",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "吸管",
+      "definition_zh": "收录吸管及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 105
+    },
+    {
+      "id": "manual.fixed.9a0b323d5ab8b68e",
+      "label": "umbrella",
+      "label_zh": "雨伞",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "umbrella",
+      "definition_zh": "收录雨伞及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 108
+    },
+    {
+      "id": "manual.fixed.d120c8ac051de33a",
+      "label": "hanger",
+      "label_zh": "衣架",
+      "parent_id": "manual.fixed.1168303485374263",
+      "definition": "hanger",
+      "definition_zh": "收录衣架及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 109
+    },
+    {
+      "id": "manual.fixed.88a6d5994f917c63",
+      "label": "devices",
+      "label_zh": "机电设备",
+      "parent_id": "manual.root",
+      "definition": "devices",
+      "definition_zh": "未被容器或基本器具身份覆盖的机电设备及电气单元；电子秤归操作器具的秤，电水壶归壶。",
+      "origin": "human_designed",
+      "priority": 111
+    },
+    {
+      "id": "manual.fixed.c1715b9ee497b609",
+      "label": "information terminals",
+      "label_zh": "信息终端",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "information terminals",
+      "definition_zh": "收录信息终端及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 112
+    },
+    {
+      "id": "manual.fixed.c195e2d4ca1ac9f1",
+      "label": "计算机",
+      "label_zh": "计算机",
+      "parent_id": "manual.fixed.c1715b9ee497b609",
+      "definition": "计算机",
+      "definition_zh": "收录计算机及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 113
+    },
+    {
+      "id": "manual.fixed.46a310c7b949cc41",
+      "label": "电话",
+      "label_zh": "电话",
+      "parent_id": "manual.fixed.c1715b9ee497b609",
+      "definition": "电话",
+      "definition_zh": "收录电话及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 114
+    },
+    {
+      "id": "manual.fixed.8cca7964e44debf7",
+      "label": "calculator",
+      "label_zh": "计算器",
+      "parent_id": "manual.fixed.c1715b9ee497b609",
+      "definition": "calculator",
+      "definition_zh": "收录计算器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 115
+    },
+    {
+      "id": "manual.fixed.a23c7a8c5306f342",
+      "label": "computer peripherals",
+      "label_zh": "信息外设",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "computer peripherals",
+      "definition_zh": "收录信息外设及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 116
+    },
+    {
+      "id": "manual.fixed.8ecdc2e86719aaa0",
+      "label": "mouse",
+      "label_zh": "鼠标",
+      "parent_id": "manual.fixed.a23c7a8c5306f342",
+      "definition": "mouse",
+      "definition_zh": "收录鼠标及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 117
+    },
+    {
+      "id": "manual.fixed.c678c63bdd043c48",
+      "label": "remote control",
+      "label_zh": "遥控器",
+      "parent_id": "manual.fixed.a23c7a8c5306f342",
+      "definition": "remote control",
+      "definition_zh": "收录遥控器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 119
+    },
+    {
+      "id": "manual.fixed.333e5ccea9010f62",
+      "label": "card readers",
+      "label_zh": "读卡设备",
+      "parent_id": "manual.fixed.a23c7a8c5306f342",
+      "definition": "card readers",
+      "definition_zh": "收录读卡设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 120
+    },
+    {
+      "id": "manual.fixed.baef4106f4a1b51f",
+      "label": "storage devices",
+      "label_zh": "存储设备",
+      "parent_id": "manual.fixed.a23c7a8c5306f342",
+      "definition": "storage devices",
+      "definition_zh": "收录存储设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 121
+    },
+    {
+      "id": "manual.fixed.f7fc27960686b8e8",
+      "label": "network equipment",
+      "label_zh": "通信设备",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "network equipment",
+      "definition_zh": "收录通信设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 122
+    },
+    {
+      "id": "manual.fixed.57d7965864278d67",
+      "label": "router",
+      "label_zh": "路由器",
+      "parent_id": "manual.fixed.f7fc27960686b8e8",
+      "definition": "router",
+      "definition_zh": "收录路由器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 123
+    },
+    {
+      "id": "manual.fixed.c413386035344e62",
+      "label": "network hubs",
+      "label_zh": "集线设备",
+      "parent_id": "manual.fixed.f7fc27960686b8e8",
+      "definition": "network hubs",
+      "definition_zh": "收录集线设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 124
+    },
+    {
+      "id": "manual.fixed.09a36451930c1c15",
+      "label": "audio equipment",
+      "label_zh": "音频设备",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "audio equipment",
+      "definition_zh": "收录音频设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 125
+    },
+    {
+      "id": "manual.fixed.4ca2107d2072414b",
+      "label": "headphones",
+      "label_zh": "耳机",
+      "parent_id": "manual.fixed.09a36451930c1c15",
+      "definition": "headphones",
+      "definition_zh": "收录耳机及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 126
+    },
+    {
+      "id": "manual.fixed.75c579af2714c7b2",
+      "label": "Lamp",
+      "label_zh": "灯",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "Lamp",
+      "definition_zh": "台灯、前灯、灯泡等统一收录；蜡烛归操作器具，火焰不归灯。",
+      "origin": "human_designed",
+      "priority": 127
+    },
+    {
+      "id": "manual.fixed.44f73d10cfd8206f",
+      "label": "thermal equipment",
+      "label_zh": "热处理设备",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "thermal equipment",
+      "definition_zh": "收录热处理设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 128
+    },
+    {
+      "id": "manual.fixed.eae1da9dc0c9f3ef",
+      "label": "炉",
+      "label_zh": "炉",
+      "parent_id": "manual.fixed.44f73d10cfd8206f",
+      "definition": "炉",
+      "definition_zh": "收录炉及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 129
+    },
+    {
+      "id": "manual.fixed.8a248e4997164b3a",
+      "label": "dryers",
+      "label_zh": "干燥设备",
+      "parent_id": "manual.fixed.44f73d10cfd8206f",
+      "definition": "dryers",
+      "definition_zh": "收录干燥设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 131
+    },
+    {
+      "id": "manual.fixed.979df5a640a432c7",
+      "label": "airflow equipment",
+      "label_zh": "流动处理设备",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "airflow equipment",
+      "definition_zh": "收录流动处理设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 132
+    },
+    {
+      "id": "manual.fixed.754bea59740295b8",
+      "label": "风机",
+      "label_zh": "风机",
+      "parent_id": "manual.fixed.979df5a640a432c7",
+      "definition": "风机",
+      "definition_zh": "收录风机及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 133
+    },
+    {
+      "id": "manual.fixed.ed5ed282da80bee1",
+      "label": "洗涤设备",
+      "label_zh": "洗涤设备",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "洗涤设备",
+      "definition_zh": "收录洗涤设备及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 134
+    },
+    {
+      "id": "manual.fixed.5c59cf5cf605530e",
+      "label": "actuators",
+      "label_zh": "执行机构",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "actuators",
+      "definition_zh": "收录执行机构及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 135
+    },
+    {
+      "id": "manual.fixed.ac35fddafe13beae",
+      "label": "电机",
+      "label_zh": "电机",
+      "parent_id": "manual.fixed.5c59cf5cf605530e",
+      "definition": "电机",
+      "definition_zh": "收录电机及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 136
+    },
+    {
+      "id": "manual.fixed.4cb456835dbe850b",
+      "label": "机械臂",
+      "label_zh": "机械臂",
+      "parent_id": "manual.fixed.5c59cf5cf605530e",
+      "definition": "机械臂",
+      "definition_zh": "收录机械臂及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 137
+    },
+    {
+      "id": "manual.fixed.056f6902885174db",
+      "label": "gripper",
+      "label_zh": "夹爪",
+      "parent_id": "manual.fixed.5c59cf5cf605530e",
+      "definition": "gripper",
+      "definition_zh": "收录夹爪及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 138
+    },
+    {
+      "id": "manual.fixed.11ed1f8acdccb73f",
+      "label": "electrical units",
+      "label_zh": "电气单元",
+      "parent_id": "manual.fixed.88a6d5994f917c63",
+      "definition": "electrical units",
+      "definition_zh": "收录电气单元及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 139
+    },
+    {
+      "id": "manual.fixed.a4205142c00ff047",
+      "label": "电源",
+      "label_zh": "电源",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "电源",
+      "definition_zh": "收录电源及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 140
+    },
+    {
+      "id": "manual.fixed.47fbec3c79e7861f",
+      "label": "electrical connectors",
+      "label_zh": "插接件",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "electrical connectors",
+      "definition_zh": "收录插接件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 141
+    },
+    {
+      "id": "manual.fixed.8206e87d405a065e",
+      "label": "cable",
+      "label_zh": "电缆",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "cable",
+      "definition_zh": "电线、线缆、电话线、以太网线等；纯机械绳带不在此。",
+      "origin": "human_designed",
+      "priority": 142
+    },
+    {
+      "id": "manual.fixed.02cc6d12dc6289e2",
+      "label": "switch",
+      "label_zh": "开关",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "switch",
+      "definition_zh": "收录开关及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 143
+    },
+    {
+      "id": "manual.fixed.158506470878c007",
+      "label": "button",
+      "label_zh": "按钮",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "button",
+      "definition_zh": "收录按钮及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 144
+    },
+    {
+      "id": "manual.fixed.8176e1da6e60d6d4",
+      "label": "传感器",
+      "label_zh": "传感器",
+      "parent_id": "manual.fixed.11ed1f8acdccb73f",
+      "definition": "传感器",
+      "definition_zh": "传感器及已明确传感功能的传感器卡；不因卡片外形归图文用品。",
+      "origin": "human_designed",
+      "priority": 145
+    },
+    {
+      "id": "manual.fixed.477342047b01f764",
+      "label": "structural components",
+      "label_zh": "结构配件",
+      "parent_id": "manual.root",
+      "definition": "structural components",
+      "definition_zh": "纯结构组件；不收电气功能单元、完整家具、建筑门窗和完整器具。",
+      "origin": "human_designed",
+      "priority": 146
+    },
+    {
+      "id": "manual.fixed.e752392c3929e946",
+      "label": "fasteners",
+      "label_zh": "紧固件",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "fasteners",
+      "definition_zh": "收录紧固件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 147
+    },
+    {
+      "id": "manual.fixed.45d51aabed107edb",
+      "label": "transmission components",
+      "label_zh": "传动件",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "transmission components",
+      "definition_zh": "收录传动件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 148
+    },
+    {
+      "id": "manual.fixed.d890c458852cff34",
+      "label": "bracket",
+      "label_zh": "支架",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "bracket",
+      "definition_zh": "收录支架及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 149
+    },
+    {
+      "id": "manual.fixed.aeb2b4dd88e9869c",
+      "label": "hook",
+      "label_zh": "挂钩",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "hook",
+      "definition_zh": "收录挂钩及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 150
+    },
+    {
+      "id": "manual.fixed.b737f164bb999a5b",
+      "label": "handle",
+      "label_zh": "把手",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "handle",
+      "definition_zh": "收录把手及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 151
+    },
+    {
+      "id": "manual.fixed.0d05083cb88e10e0",
+      "label": "盖子",
+      "label_zh": "盖子",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "盖子",
+      "definition_zh": "收录盖子及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 152
+    },
+    {
+      "id": "manual.fixed.72ed7be4ace0162a",
+      "label": "门板",
+      "label_zh": "门板",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "门板",
+      "definition_zh": "收录门板及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 153
+    },
+    {
+      "id": "manual.fixed.4992ee1419fa7837",
+      "label": "panel",
+      "label_zh": "面板",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "panel",
+      "definition_zh": "收录面板及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 154
+    },
+    {
+      "id": "manual.fixed.79cc03ac95148acd",
+      "label": "Frame",
+      "label_zh": "框架",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "Frame",
+      "definition_zh": "收录框架及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 155
+    },
+    {
+      "id": "manual.fixed.18a5d8d74cddb00f",
+      "label": "shelf",
+      "label_zh": "搁板",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "shelf",
+      "definition_zh": "收录搁板及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 156
+    },
+    {
+      "id": "manual.fixed.4454801901666cb8",
+      "label": "drawer",
+      "label_zh": "抽屉",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "drawer",
+      "definition_zh": "收录抽屉及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 157
+    },
+    {
+      "id": "manual.fixed.4eea7514a1c36d66",
+      "label": "管件",
+      "label_zh": "管件",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "管件",
+      "definition_zh": "收录管件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 158
+    },
+    {
+      "id": "manual.fixed.da748839d4534e4f",
+      "label": "杆件",
+      "label_zh": "杆件",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "杆件",
+      "definition_zh": "收录杆件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 159
+    },
+    {
+      "id": "manual.fixed.a9b805c8f03641e1",
+      "label": "connectors",
+      "label_zh": "连接扣件",
+      "parent_id": "manual.fixed.477342047b01f764",
+      "definition": "connectors",
+      "definition_zh": "收录连接扣件及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 161
+    },
+    {
+      "id": "manual.fixed.d2d945127cbcc9e1",
+      "label": "building components",
+      "label_zh": "建筑构件",
+      "parent_id": "manual.root",
+      "definition": "building components",
+      "definition_zh": "建筑本体的门、砖、台面等；家具门板、搁板和完整家具不在此。",
+      "origin": "human_designed",
+      "priority": 162
+    },
+    {
+      "id": "manual.fixed.2bae707d74d036cb",
+      "label": "door",
+      "label_zh": "门",
+      "parent_id": "manual.fixed.d2d945127cbcc9e1",
+      "definition": "door",
+      "definition_zh": "收录门及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 163
+    },
+    {
+      "id": "manual.fixed.1c934c2df099145b",
+      "label": "brick",
+      "label_zh": "砖",
+      "parent_id": "manual.fixed.d2d945127cbcc9e1",
+      "definition": "brick",
+      "definition_zh": "收录砖及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 164
+    },
+    {
+      "id": "manual.fixed.e33182549bd3de1f",
+      "label": "countertop",
+      "label_zh": "台面",
+      "parent_id": "manual.fixed.d2d945127cbcc9e1",
+      "definition": "countertop",
+      "definition_zh": "收录台面及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 165
+    },
+    {
+      "id": "manual.fixed.b694f0f5f1432f6d",
+      "label": "sanitary fixtures",
+      "label_zh": "卫浴洁具",
+      "parent_id": "manual.root",
+      "definition": "sanitary fixtures",
+      "definition_zh": "固定卫生洁具和专属出水部件；不收普通盆、桶、清洁工具和通用管材。",
+      "origin": "human_designed",
+      "priority": 166
+    },
+    {
+      "id": "manual.fixed.8eb6439db94dbb24",
+      "label": "sink",
+      "label_zh": "水槽",
+      "parent_id": "manual.fixed.b694f0f5f1432f6d",
+      "definition": "sink",
+      "definition_zh": "收录水槽及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 167
+    },
+    {
+      "id": "manual.fixed.19a8c22dfe9f799a",
+      "label": "toilet",
+      "label_zh": "马桶",
+      "parent_id": "manual.fixed.b694f0f5f1432f6d",
+      "definition": "toilet",
+      "definition_zh": "收录马桶及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 168
+    },
+    {
+      "id": "manual.fixed.7002be0d3658ce00",
+      "label": "faucet",
+      "label_zh": "水龙头",
+      "parent_id": "manual.fixed.b694f0f5f1432f6d",
+      "definition": "faucet",
+      "definition_zh": "收录水龙头及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 169
+    },
+    {
+      "id": "manual.fixed.8507c3a089ed54ab",
+      "label": "recreation objects",
+      "label_zh": "文娱用品",
+      "parent_id": "manual.root",
+      "definition": "recreation objects",
+      "definition_zh": "玩具、球类用品及乐器的基本身份；真实生物、真实载具不能按外形归玩具。",
+      "origin": "human_designed",
+      "priority": 170
+    },
+    {
+      "id": "manual.fixed.3dd368247580f1bb",
+      "label": "toys",
+      "label_zh": "玩具",
+      "parent_id": "manual.fixed.8507c3a089ed54ab",
+      "definition": "toys",
+      "definition_zh": "几何玩具与仿形玩具。具有明确容器、食品、零件、设备身份时按本体归类，其余独立规则形状块体可归几何玩具。无法判断子类时停在玩具。",
+      "origin": "human_designed",
+      "priority": 171
+    },
+    {
+      "id": "manual.fixed.3a89f19f7ba000b7",
+      "parent_id": "manual.fixed.3dd368247580f1bb",
+      "label": "geometric toys",
+      "label_zh": "几何玩具",
+      "definition": "geometric toys",
+      "definition_zh": "独立规则几何块体。明确的容器、食品、配件或设备按本体归类，不能仅凭形状视为玩具。无法分辨形状时停在本节点。",
+      "origin": "human_designed",
+      "priority": 1198
+    },
+    {
+      "id": "manual.fixed.14f8bea7d73b6b61",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "rectangular toy blocks",
+      "label_zh": "方块",
+      "definition": "rectangular toy blocks",
+      "definition_zh": "立方体、立方块及方形几何玩具块体，包括整体为方块的魔方、骰子，不按玩法另建分支。",
+      "origin": "human_designed",
+      "priority": 1199
+    },
+    {
+      "id": "manual.fixed.4cd47700e902fda9",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "cylindrical toy blocks",
+      "label_zh": "圆柱体",
+      "definition": "cylindrical toy blocks",
+      "definition_zh": "圆柱块、圆盘块及扁平圆片等几何玩具，排除有明确身份的容器和零件。",
+      "origin": "human_designed",
+      "priority": 1200
+    },
+    {
+      "id": "manual.fixed.904772978f27deb2",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "conical and pyramidal toy blocks",
+      "label_zh": "锥体",
+      "definition": "conical and pyramidal toy blocks",
+      "definition_zh": "整体向顶点收敛的圆锥、棱锥几何玩具块体。",
+      "origin": "human_designed",
+      "priority": 1201
+    },
+    {
+      "id": "manual.fixed.fa4a48a9ff092207",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "triangular toy blocks",
+      "label_zh": "三角块",
+      "definition": "triangular toy blocks",
+      "definition_zh": "三角形、楔形几何玩具块体，排除明确属于锥体的块体。",
+      "origin": "human_designed",
+      "priority": 1202
+    },
+    {
+      "id": "manual.fixed.3fb70e0b794a6214",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "arched toy blocks",
+      "label_zh": "拱形块",
+      "definition": "arched toy blocks",
+      "definition_zh": "拱形几何玩具块体。",
+      "origin": "human_designed",
+      "priority": 1203
+    },
+    {
+      "id": "manual.fixed.9488b1e0115b9ddb",
+      "parent_id": "manual.fixed.3a89f19f7ba000b7",
+      "label": "spherical toy blocks",
+      "label_zh": "球体",
+      "definition": "spherical toy blocks",
+      "definition_zh": "几何球形玩具、玩具弹珠；体育用球归球类用品，排除真实弹药，有其他明确实体身份时按其本体归类。",
+      "origin": "human_designed",
+      "priority": 1204
+    },
+    {
+      "id": "manual.fixed.d6b1cc5d6caaed76",
+      "parent_id": "manual.fixed.3dd368247580f1bb",
+      "label": "representational toys",
+      "label_zh": "仿形玩具",
+      "definition": "representational toys",
+      "definition_zh": "整体仿照人物、动物或其他具体实物的玩偶、模型玩具。独立规则几何块体归几何玩具。",
+      "origin": "human_designed",
+      "priority": 1205
+    },
+    {
+      "id": "manual.fixed.7fce303516f8ee1b",
+      "label": "ball equipment",
+      "label_zh": "球类用品",
+      "parent_id": "manual.fixed.8507c3a089ed54ab",
+      "definition": "ball equipment",
+      "definition_zh": "收录球类用品及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 172
+    },
+    {
+      "id": "manual.fixed.203c9182dceb12cf",
+      "label": "ball",
+      "label_zh": "球",
+      "parent_id": "manual.fixed.7fce303516f8ee1b",
+      "definition": "ball",
+      "definition_zh": "收录球及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 173
+    },
+    {
+      "id": "manual.fixed.8aaeab07d73af4c2",
+      "label": "toy racket",
+      "label_zh": "球拍",
+      "parent_id": "manual.fixed.7fce303516f8ee1b",
+      "definition": "toy racket",
+      "definition_zh": "收录球拍及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 174
+    },
+    {
+      "id": "manual.fixed.dfdbdf2a18fdb15b",
+      "label": "shuttlecock",
+      "label_zh": "羽毛球",
+      "parent_id": "manual.fixed.7fce303516f8ee1b",
+      "definition": "shuttlecock",
+      "definition_zh": "收录羽毛球及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 175
+    },
+    {
+      "id": "manual.fixed.70fc66d037ab3f20",
+      "label": "Musical instruments",
+      "label_zh": "乐器",
+      "parent_id": "manual.fixed.8507c3a089ed54ab",
+      "definition": "Musical instruments",
+      "definition_zh": "收录乐器及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 176
+    },
+    {
+      "id": "manual.fixed.2a3697052a0b8e83",
+      "label": "care consumables",
+      "label_zh": "护理耗用品",
+      "parent_id": "manual.root",
+      "definition": "care consumables",
+      "definition_zh": "敷料、棉片、纸巾、湿巾、冷敷用品等成形耗用品；注射器和牙刷归器具，药液和洗护液归化学制品。",
+      "origin": "human_designed",
+      "priority": 180
+    },
+    {
+      "id": "manual.fixed.2c00ea3754746fbd",
+      "label": "dressing",
+      "label_zh": "敷料",
+      "parent_id": "manual.fixed.2a3697052a0b8e83",
+      "definition": "dressing",
+      "definition_zh": "收录敷料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 181
+    },
+    {
+      "id": "manual.fixed.c8d8cfaf519617f2",
+      "label": "cotton pad",
+      "label_zh": "棉片",
+      "parent_id": "manual.fixed.2a3697052a0b8e83",
+      "definition": "cotton pad",
+      "definition_zh": "收录棉片及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 182
+    },
+    {
+      "id": "manual.fixed.59b689c0dedeef57",
+      "label": "Tissue",
+      "label_zh": "纸巾",
+      "parent_id": "manual.fixed.2a3697052a0b8e83",
+      "definition": "Tissue",
+      "definition_zh": "收录纸巾及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 184
+    },
+    {
+      "id": "manual.fixed.17412424c945a9e7",
+      "label": "湿巾",
+      "label_zh": "湿巾",
+      "parent_id": "manual.fixed.2a3697052a0b8e83",
+      "definition": "湿巾",
+      "definition_zh": "收录湿巾及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 185
+    },
+    {
+      "id": "manual.fixed.969eb44f2a85ce54",
+      "label": "chemical products",
+      "label_zh": "化学制品",
+      "parent_id": "manual.root",
+      "definition": "chemical products",
+      "definition_zh": "明确产品身份的化学内容物。药品、颜料、墨、试剂归对应子类；清洁剂和洗护制剂内容物直接留在本节点。不收包装瓶盒、食品和未加工材料。",
+      "origin": "human_designed",
+      "priority": 187
+    },
+    {
+      "id": "manual.fixed.79b2d90ae13ce463",
+      "label": "Medicines",
+      "label_zh": "药品",
+      "parent_id": "manual.fixed.969eb44f2a85ce54",
+      "definition": "Medicines",
+      "definition_zh": "收录药品及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 188
+    },
+    {
+      "id": "manual.fixed.521c0ca6876a99bf",
+      "label": "颜料",
+      "label_zh": "颜料",
+      "parent_id": "manual.fixed.969eb44f2a85ce54",
+      "definition": "颜料",
+      "definition_zh": "收录颜料及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 191
+    },
+    {
+      "id": "manual.fixed.11eee835c81ed063",
+      "label": "墨",
+      "label_zh": "墨",
+      "parent_id": "manual.fixed.969eb44f2a85ce54",
+      "definition": "墨",
+      "definition_zh": "收录墨及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 192
+    },
+    {
+      "id": "manual.fixed.39b0f0c20aa9bbfa",
+      "label": "试剂",
+      "label_zh": "试剂",
+      "parent_id": "manual.fixed.969eb44f2a85ce54",
+      "definition": "试剂",
+      "definition_zh": "收录试剂及其可识别细分类型；仅在证据足够且唯一符合时选择，否则停在父节点。",
+      "origin": "human_designed",
+      "priority": 193
+    },
+    {
+      "id": "manual.fixed.d0f1aa7e480cb978",
+      "label": "tape",
+      "label_zh": "胶带",
+      "parent_id": "manual.root",
+      "definition": "tape",
+      "definition_zh": "成形胶带物体，不收胶水等化学物质。",
+      "origin": "human_designed",
+      "priority": 194
+    }
+  ]
+}
